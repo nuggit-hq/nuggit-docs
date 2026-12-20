@@ -74,7 +74,7 @@ permalink: /
                 </ul>
               </div>
             </article>
-            <article class="w more" draggable="true" tabindex="0">
+            <article class="w" draggable="true" tabindex="0">
               <h3>Your links</h3>
               <ul>
                 <li>GitHub</li>
@@ -83,14 +83,14 @@ permalink: /
                 <li>Hacker News</li>
               </ul>
             </article>
-            <article class="w more" draggable="true" tabindex="0">
+            <article class="w desktop-only" draggable="true" tabindex="0">
               <h3>Monitor</h3>
               <ul>
                 <li class="row">api <span class="up">● up</span></li>
                 <li class="row">site <span class="up">● up</span></li>
               </ul>
             </article>
-          <a class="add more" data-store target="_blank" rel="noopener"
+          <a class="add desktop-only" data-store target="_blank" rel="noopener"
              href="https://chromewebstore.google.com/detail/opacfjghfgkodkppdogcgpnmkdjgecgc">+ Add widget</a>
           </div>
 
@@ -100,36 +100,36 @@ permalink: /
               <h3>Your feeds</h3>
               <ul>
                 <li>
-                  Self-hosted Docker image registry: one container, two accounts<br>
-                  <small>3 hours ago · Hacker News</small>
+                  Ten-minute lemon pasta that tastes like you tried<br>
+                  <small>3 hours ago · Sunday Kitchen</small>
                 </li>
                 <li>
-                  Agent harnesses need their eBPF<br>
-                  <small>4 hours ago · Hacker News</small>
+                  A beginner's guide to sleeping under the stars<br>
+                  <small>4 hours ago · Trail Notes</small>
                 </li>
                 <li>
-                  Only 22% of new sites run WordPress<br>
-                  <small>6 hours ago · Hacker News</small>
+                  Eleven houseplants that forgive everything<br>
+                  <small>6 hours ago · Green Corner</small>
                 </li>
                 <li>
-                  Jeff Dean's startup raises $1.2B<br>
-                  <small>6 hours ago · The Verge</small>
+                  Meet the cat who rides the 7:42 into town<br>
+                  <small>6 hours ago · The Daily Paws</small>
                 </li>
               </ul>
             </article>
-          <a class="add more" data-store target="_blank" rel="noopener"
+          <a class="add desktop-only" data-store target="_blank" rel="noopener"
              href="https://chromewebstore.google.com/detail/opacfjghfgkodkppdogcgpnmkdjgecgc">+ Add widget</a>
           </div>
 
           <div class="col">
-            <article class="w" draggable="true" tabindex="0">
+            <article class="w desktop-only" draggable="true" tabindex="0">
               <h3>Winter break</h3>
               <div>
                 <p class="display num"><span id="days">4</span></p>
                 <p class="muted">days to go · Dec 24</p>
               </div>
             </article>
-            <article class="w more" draggable="true" tabindex="0">
+            <article class="w" draggable="true" tabindex="0">
               <h3>Markets</h3>
               <ul>
                 <li class="row">
@@ -149,7 +149,7 @@ permalink: /
                 </li>
               </ul>
             </article>
-            <article class="w" draggable="true" tabindex="0">
+            <article class="w desktop-only" draggable="true" tabindex="0">
               <h3>Cairo</h3>
               <div>
                 <p class="display num">16°</p>
@@ -197,7 +197,7 @@ permalink: /
     <a href="{{ '/docs/widgets/monitor/' | relative_url }}"
        data-d="Whether your sites are up.">monitor,</a>
     <a href="{{ '/docs/widgets/rss/' | relative_url }}"
-       data-d="The latest posts of the feeds you follow.">RSS,</a>
+       data-d="The latest of feeds you follow.">RSS,</a>
     <a href="{{ '/docs/widgets/search/' | relative_url }}"
        data-d="A search bar with shortcuts to your engines.">search,</a>
     <a href="{{ '/docs/widgets/twitch-channels/' | relative_url }}"
@@ -313,11 +313,11 @@ cols.forEach(col => {
 
 const what = document.getElementById('what');
 const names = document.querySelectorAll('.names a');
-// Touch has no hover: the first tap picks a name and shows what it does, the second tap (or "Open docs") goes to its page.
+// Touch has no hover: the first tap picks a name and shows what it does, the second tap (or "Docs") goes to its page.
 const touch = () => matchMedia('(hover: none)').matches;
 const show = (a, withLink) => {
   what.textContent = a.dataset.d;
-  if (withLink) what.append(' ', Object.assign(document.createElement('a'), { href: a.href, textContent: 'Open docs →' }));
+  if (withLink) what.append(' ', Object.assign(document.createElement('a'), { href: a.href, textContent: 'Docs →' }));
 };
 names.forEach(a => {
   a.onmouseenter = a.onfocus = () => show(a);
