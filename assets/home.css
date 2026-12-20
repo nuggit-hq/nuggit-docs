@@ -346,10 +346,17 @@
   }
 }
 
-/* The line that says what the focused name does. Keeps its height while empty. */
+/* The line that says what the focused name does. It keeps its height, so the page below never jumps. */
 output {
   display: block;
   min-height: 1.8em;
+}
+
+/* On phones a description can wrap to a second line, so reserve both. */
+@media (max-width: 37.5rem) {
+  output {
+    min-height: 3.6em;
+  }
 }
 
 .q {
@@ -399,11 +406,11 @@ output {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .more {
+  /* shortcut: a shorter demo on phones (clock, links, markets, feeds), the full set shows from 48rem up */
+  .desktop-only {
     display: none;
   }
 
-  /* shortcut: a shorter demo on phones, the full set shows from 48rem up */
   .centre {
     order: -1;
   }
