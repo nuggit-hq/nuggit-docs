@@ -1,28 +1,331 @@
 ---
 layout: landing
-title: "Nuggit: everything you care about, on one page"
-description: A dashboard that shows bookmarks, feeds, weather, markets and more on one page.
 nav_exclude: true
+title: "Nuggit: your landing page, built your way"
+description: >-
+  Nuggit is your landing page, built your way. It shows only what you chose,
+  with no algorithm ranking it.
+css: home
+permalink: /
 ---
+<main>
 
-<header class="hero">
-  <p class="eyebrow">Your start page</p>
-  <h1>Everything you care about, on one page.</h1>
-  <p class="lead">Bookmarks, feeds, weather, markets and more, arranged the way you like.</p>
-  <a class="button" href="{{ '/docs/' | relative_url }}">Read the docs</a>
-</header>
+  <header class="hero pad center">
+    <h1 class="display fs-hero"><span>Your new tab,</span> <span>your rules.</span></h1>
+    <p class="mt-4 mb-3">Nuggit is your landing page, built your way. It shows only what you chose.</p>
+    <a class="btn" data-store href="https://chromewebstore.google.com/detail/opacfjghfgkodkppdogcgpnmkdjgecgc">Get Nuggit</a>
+    <span class="label soft block mt-2">
+      <a href="https://chromewebstore.google.com/detail/opacfjghfgkodkppdogcgpnmkdjgecgc">Chrome</a> ·
+      <a href="https://addons.mozilla.org/firefox/addon/nuggit/">Firefox</a>
+    </span>
+  </header>
 
-<section class="cards">
-  <div class="card"><h2>Widgets</h2><p>Bookmarks, feeds, weather, markets and more, each one a small block on your page.</p></div>
-  <div class="card"><h2>Pages and layouts</h2><p>Make a page for work and one for home, with one to three columns each.</p></div>
-  <div class="card"><h2>Drag and drop</h2><p>Move widgets between columns and positions. Remove them any time.</p></div>
-</section>
+  <div class="pad">
+    <div class="stage">
 
-<section class="widgets">
-  <p class="eyebrow">Widgets</p>
-  <h2>Pick what you need</h2>
-  <ul class="chips">
-    {% assign widgets = site.pages | where: "parent", "Widgets" | sort: "title" %}
-    {% for w in widgets %}<li><a href="{{ w.url | relative_url }}">{{ w.title }}</a></li>{% endfor %}
-  </ul>
-</section>
+      <div class="was">
+        <figure class="window before" role="img"
+                aria-label="Before: a default new tab with a search box and shortcuts">
+          <div class="bar">
+            <i></i><i></i><i></i>
+            <span class="tab">New tab</span>
+          </div>
+          <div class="url"><b></b></div>
+          <div class="blank">
+            <span class="logo"></span>
+            <span class="search"></span>
+            <span class="tiles">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+          </div>
+        </figure>
+        <svg class="arrow" viewBox="0 0 220 210" aria-hidden="true">
+          <path d="M5 85C70 115 200 112 210 52C216 2 155 2 135 48C115 95 108 145 98 196M72 170L98 200L124 178"/>
+        </svg>
+      </div>
+
+      <figure class="window after" aria-label="After: your Nuggit page">
+        <div class="bar">
+          <i></i><i></i><i></i>
+          <span class="tab">
+            <img src="{{ '/assets/images/favicon.svg' | relative_url }}" alt="">New tab
+          </span>
+          <span class="hint label">Try dragging</span>
+        </div>
+        <div class="url"><b></b></div>
+
+        <div class="canvas">
+
+          <div class="col">
+            <article class="w" draggable="true" tabindex="0">
+              <h3>World clock</h3>
+              <div>
+                <p class="display num"><span data-tz="Africa/Cairo">7:34</span><small>PM</small></p>
+                <p class="muted">Cairo</p>
+                <ul>
+                  <li class="row">
+                    <span>Paris</span>
+                    <span><span data-tz="Europe/Paris">6:34</span> <small class="muted">PM</small></span>
+                  </li>
+                  <li class="row">
+                    <span>Tokyo</span>
+                    <span><span data-tz="Asia/Tokyo">2:34</span> <small class="muted">AM</small></span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="w more" draggable="true" tabindex="0">
+              <h3>Your links</h3>
+              <ul>
+                <li>GitHub</li>
+                <li>Figma</li>
+                <li>Linear</li>
+                <li>Hacker News</li>
+              </ul>
+            </article>
+            <article class="w more" draggable="true" tabindex="0">
+              <h3>Monitor</h3>
+              <ul>
+                <li class="row">api <span class="up">● up</span></li>
+                <li class="row">site <span class="up">● up</span></li>
+              </ul>
+            </article>
+          <a class="add more" data-store target="_blank" rel="noopener"
+             href="https://chromewebstore.google.com/detail/opacfjghfgkodkppdogcgpnmkdjgecgc">+ Add widget</a>
+          </div>
+
+          <div class="col centre">
+            <div class="w finder">⌕ Search the web…</div>
+            <article class="w feeds" draggable="true" tabindex="0">
+              <h3>Your feeds</h3>
+              <ul>
+                <li>
+                  Self-hosted Docker image registry: one container, two accounts<br>
+                  <small>3 hours ago · Hacker News</small>
+                </li>
+                <li>
+                  Agent harnesses need their eBPF<br>
+                  <small>4 hours ago · Hacker News</small>
+                </li>
+                <li>
+                  Only 22% of new sites run WordPress<br>
+                  <small>6 hours ago · Hacker News</small>
+                </li>
+                <li>
+                  Jeff Dean's startup raises $1.2B<br>
+                  <small>6 hours ago · The Verge</small>
+                </li>
+              </ul>
+            </article>
+          <a class="add more" data-store target="_blank" rel="noopener"
+             href="https://chromewebstore.google.com/detail/opacfjghfgkodkppdogcgpnmkdjgecgc">+ Add widget</a>
+          </div>
+
+          <div class="col">
+            <article class="w" draggable="true" tabindex="0">
+              <h3>Winter break</h3>
+              <div>
+                <p class="display num"><span id="days">4</span></p>
+                <p class="muted">days to go · Dec 24</p>
+              </div>
+            </article>
+            <article class="w more" draggable="true" tabindex="0">
+              <h3>Markets</h3>
+              <ul>
+                <li class="row">
+                  SPY
+                  <svg viewBox="0 0 100 30" aria-hidden="true"><path d="M0 8 12 12 24 6 36 18 48 14 60 24 72 16 86 20 100 14"/></svg>
+                  <span class="down">−0.03%</span>
+                </li>
+                <li class="row">
+                  MSFT
+                  <svg viewBox="0 0 100 30" aria-hidden="true"><path d="M0 24 14 18 26 22 40 12 52 15 66 8 80 14 100 5"/></svg>
+                  <span class="up">+0.23%</span>
+                </li>
+                <li class="row">
+                  NVDA
+                  <svg viewBox="0 0 100 30" aria-hidden="true"><path d="M0 4 14 10 28 9 42 20 54 17 68 27 82 18 100 22"/></svg>
+                  <span class="down">−3.16%</span>
+                </li>
+              </ul>
+            </article>
+            <article class="w" draggable="true" tabindex="0">
+              <h3>Cairo</h3>
+              <div>
+                <p class="display num">16°</p>
+                <p class="muted">Partly cloudy · feels like 13°</p>
+              </div>
+            </article>
+          <a class="add" data-store target="_blank" rel="noopener"
+             href="https://chromewebstore.google.com/detail/opacfjghfgkodkppdogcgpnmkdjgecgc">+ Add widget</a>
+          </div>
+
+        </div>
+      </figure>
+
+    </div>
+  </div>
+
+  <section class="section pad">
+    <h2 class="display fs-xl mb-5">Only what<br>you chose.</h2>
+    <div class="grid-2 measure-wide">
+      <p>
+        Your feeds, links, markets and clocks, in one quiet page. Open a tab, and everything you
+        care about is there.
+      </p>
+      <p class="soft">No algorithm ranks it. No ads. Nobody else decides what belongs.</p>
+    </div>
+  </section>
+
+  <section class="section pad">
+    <output class="label soft mb-5" id="what" aria-live="polite">Pick one</output>
+    <p class="names">
+    <a href="{{ '/docs/widgets/bookmarks/' | relative_url }}"
+       data-d="The links you use often, in groups.">Bookmarks,</a>
+    <a href="{{ '/docs/widgets/calendar/' | relative_url }}"
+       data-d="A month at a glance.">calendar,</a>
+    <a href="{{ '/docs/widgets/clock/' | relative_url }}"
+       data-d="Your time, and time in other places.">clock,</a>
+    <a href="{{ '/docs/widgets/countdown/' | relative_url }}"
+       data-d="The days left until a date.">countdown,</a>
+    <a href="{{ '/docs/widgets/daily-verse/' | relative_url }}"
+       data-d="A new verse every day.">daily verse,</a>
+    <a href="{{ '/docs/widgets/html/' | relative_url }}"
+       data-d="The response of any URL, in your template.">HTML,</a>
+    <a href="{{ '/docs/widgets/markets/' | relative_url }}"
+       data-d="Prices of stocks and currencies.">markets,</a>
+    <a href="{{ '/docs/widgets/monitor/' | relative_url }}"
+       data-d="Whether your sites are up.">monitor,</a>
+    <a href="{{ '/docs/widgets/rss/' | relative_url }}"
+       data-d="The latest posts of the feeds you follow.">RSS,</a>
+    <a href="{{ '/docs/widgets/search/' | relative_url }}"
+       data-d="A search bar with shortcuts to your engines.">search,</a>
+    <a href="{{ '/docs/widgets/twitch-channels/' | relative_url }}"
+       data-d="Which of your channels are live.">Twitch,</a>
+    <a href="{{ '/docs/widgets/weather/' | relative_url }}"
+       data-d="The forecast for a city.">weather,</a>
+    <a href="{{ '/docs/widgets/youtube/' | relative_url }}"
+       data-d="New videos from your channels.">YouTube.</a>
+    </p>
+  </section>
+
+  <section class="section pad">
+    <p class="label"><span class="gold">Missing one?</span> Just ask.</p>
+    <p class="display fs-quote mt-4 mb-5 balance">“Build me a widget for the latest releases of my repos.”</p>
+    <p class="soft">
+      Connect Claude or Codex over <a href="{{ '/docs/mcp/' | relative_url }}">MCP</a>.
+      It finds the data source, writes a template and puts the widget on your page.
+    </p>
+  </section>
+
+  <section class="section pad">
+    <h2 class="display fs-xl mb-6">Questions.</h2>
+    <div class="q grid-2 rule-top">
+      <h3 class="heading fs-heading">Why use Nuggit?</h3>
+      <p class="measure">
+        You open a new tab dozens of times a day. Nuggit makes each one your own page, with the
+        feeds, links, markets and clocks you picked.
+      </p>
+    </div>
+    <div class="q grid-2 rule-top">
+      <h3 class="heading fs-heading">How can I use Nuggit?</h3>
+      <p class="measure">
+        Install the browser extension. It replaces your new tab page, and it's available for
+        <a href="https://chromewebstore.google.com/detail/opacfjghfgkodkppdogcgpnmkdjgecgc">Chrome</a> and <a href="https://addons.mozilla.org/firefox/addon/nuggit/">Firefox</a>.
+      </p>
+    </div>
+    <div class="q grid-2 rule-top">
+      <h3 class="heading fs-heading">How much is Nuggit?</h3>
+      <p class="measure">Nothing, for now. Nuggit is free until the beta ends.</p>
+    </div>
+    <div class="q grid-2 rule-top">
+      <h3 class="heading fs-heading">How much can I change?</h3>
+      <p class="measure">
+        A lot. Choose from 13 widgets, lay a page out in 1 to 3 columns, pick one of 12 themes,
+        and add pages, like one for work and one for home. Drag widgets around whenever you like.
+        <a href="{{ '/docs/' | relative_url }}">See the dashboard docs</a>.
+      </p>
+    </div>
+    <div class="q grid-2 rule-top">
+      <h3 class="heading fs-heading">Where can I learn more?</h3>
+      <p class="measure">The <a href="{{ '/docs/' | relative_url }}">docs</a> explain every widget and setting.</p>
+    </div>
+  </section>
+
+  <section class="section pad center">
+    <div class="slot">
+      <h2 class="display fs-xl mb-5">Open a tab.<br>Make it yours.</h2>
+      <a class="btn" data-store href="https://chromewebstore.google.com/detail/opacfjghfgkodkppdogcgpnmkdjgecgc">Get Nuggit</a>
+      <span class="label block mt-2">
+        <a href="https://chromewebstore.google.com/detail/opacfjghfgkodkppdogcgpnmkdjgecgc">Chrome</a> ·
+        <a href="https://addons.mozilla.org/firefox/addon/nuggit/">Firefox</a>
+      </span>
+    </div>
+  </section>
+
+</main>
+
+<script>
+if (navigator.userAgent.includes('Firefox/')) document.querySelectorAll('[data-store]').forEach(a => a.href = 'https://addons.mozilla.org/firefox/addon/nuggit/');
+
+// Real times for the cities named in the clock widget, and a live count to Dec 24.
+const zones = document.querySelectorAll('[data-tz]');
+const tick = () => {
+  zones.forEach(el => {
+    const t = Object.fromEntries(new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: el.dataset.tz }).formatToParts(new Date()).map(p => [p.type, p.value]));
+    el.textContent = `${t.hour}:${t.minute}`;
+    el.nextElementSibling.textContent = t.dayPeriod;
+  });
+  const today = new Date(new Date().setHours(0, 0, 0, 0)), end = new Date(today.getFullYear(), 11, 24);
+  if (end < today) end.setFullYear(end.getFullYear() + 1);
+  document.getElementById('days').textContent = Math.round((end - today) / 864e5);
+};
+tick();
+setInterval(tick, 5000);
+
+// Drag a card with a pointer, or focus it and use the arrow keys.
+// shortcut: HTML5 drag and drop, so touch screens only get it where the browser supports it (the arrow keys always work).
+const cols = [...document.querySelectorAll('.col')];
+let dragged;
+document.querySelectorAll('.w[draggable]').forEach(card => {
+  card.setAttribute('aria-label', `${card.querySelector('h3').textContent} widget, move with arrow keys`);
+  card.ondragstart = e => { dragged = card; e.dataTransfer.setData('text/plain', ''); card.classList.add('dragging'); };
+  card.ondragend = () => { dragged = null; card.classList.remove('dragging'); };
+  card.onkeydown = e => {
+    const side = { ArrowLeft: -1, ArrowRight: 1 }[e.key], to = side && cols[cols.indexOf(card.parentElement) + side];
+    if (side) to?.insertBefore(card, to.querySelector('.add'));
+    else if (e.key === 'ArrowUp' && card.previousElementSibling?.draggable) card.previousElementSibling.before(card);
+    else if (e.key === 'ArrowDown' && card.nextElementSibling?.draggable) card.nextElementSibling.after(card);
+    else return;
+    e.preventDefault();
+    card.focus();
+  };
+});
+cols.forEach(col => {
+  col.ondragover = e => {
+    if (!dragged) return;
+    e.preventDefault();
+    const next = [...col.querySelectorAll('.w[draggable]')].find(w => w !== dragged && e.clientY < w.getBoundingClientRect().top + w.offsetHeight / 2);
+    col.insertBefore(dragged, next || col.querySelector('.add'));
+  };
+  col.ondrop = e => e.preventDefault();
+});
+
+const what = document.getElementById('what');
+const names = document.querySelectorAll('.names a');
+// Touch has no hover: the first tap picks a name and shows what it does, the second tap (or "Open docs") goes to its page.
+const touch = () => matchMedia('(hover: none)').matches;
+const show = (a, withLink) => {
+  what.textContent = a.dataset.d;
+  if (withLink) what.append(' ', Object.assign(document.createElement('a'), { href: a.href, textContent: 'Open docs →' }));
+};
+names.forEach(a => {
+  a.onmouseenter = a.onfocus = () => show(a);
+  a.onclick = e => {
+    if (!touch() || a.classList.contains('on')) return;
+    e.preventDefault();
+    names.forEach(n => n.classList.toggle('on', n === a));
+    show(a, true);
+  };
+});
+</script>

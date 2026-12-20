@@ -3,32 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  {% include noindex.html %}
   <title>{{ page.title }}</title>
   <meta name="description" content="{{ page.description }}">
-  {% include noindex.html %}
+  <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}">
 
-  <link rel="icon" type="image/png" href="{{ "/assets/images/favicon-96x96.png" | relative_url }}" sizes="96x96">
-  <link rel="icon" type="image/svg+xml" href="{{ "/assets/images/favicon.svg" | relative_url }}">
-  <link rel="shortcut icon" href="{{ "/assets/images/favicon.ico" | relative_url }}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ "/assets/images/apple-touch-icon.png" | relative_url }}">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Poppins:wght@200;600&display=swap">
 
-  <link rel="stylesheet" href="{{ "/assets/landing.css" | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  {% if page.css %}
+  <link rel="stylesheet" href="{{ '/assets/' | append: page.css | append: '.css' | relative_url }}">
+  {% endif %}
 </head>
 <body>
-  <div class="wrap">
-    <nav>
-      <a class="logo" href="{{ "/" | relative_url }}" aria-label="Nuggit home"><img src="{{ "/assets/images/wordmark.svg" | relative_url }}" alt="Nuggit" height="36"></a>
-      <a class="link" href="{{ "/docs/" | relative_url }}">Docs</a>
-    </nav>
 
-    {{ content }}
+  <nav class="pad">
+    <a href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/images/wordmark.svg' | relative_url }}" alt="Nuggit">
+    </a>
+    <a class="label" href="{{ '/docs/' | relative_url }}">Docs</a>
+  </nav>
 
-    <footer>&copy; Nuggit</footer>
-  </div>
+  {{ content }}
+
+  <footer class="pad label">
+    <span>© Nuggit</span>
+    <span class="links">
+      <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+      <a href="{{ '/docs/' | relative_url }}">Docs</a>
+    </span>
+  </footer>
+
 </body>
 </html>

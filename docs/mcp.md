@@ -8,7 +8,7 @@ permalink: /docs/mcp/
 
 Nuggit has an [MCP](https://modelcontextprotocol.io) server. It lets an AI assistant, like Claude or Codex, read and change your dashboard for you. For example, you can ask it to "add a weather widget for Paris to my home page".
 
-It can also build a widget Nuggit doesn't have. Ask it "build me a Champions League standings widget", and it uses the [HTML]({{ '/docs/widgets/html/' | relative_url }}) widget: it finds a service with the data, writes a request to it and a template that shows the standings, and adds the widget to your page.
+It can also build a widget Nuggit doesn't have. Ask it "build me a widget for the latest releases of my repos", and it uses the [HTML]({{ '/docs/widgets/html/' | relative_url }}) widget: it finds a service with the data, writes a request to it and a template that shows the releases, and adds the widget to your page.
 
 ## Connect
 
