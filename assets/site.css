@@ -1,0 +1,308 @@
+/*
+  Nuggit landing design system. Shared by every landing-style page (home, privacy).
+
+  1. Tokens      colour, type, space, shape
+  2. Base        reset, body, links
+  3. Type        .display .heading .fs-* .label .soft .gold
+  4. Layout      .pad .page .section .grid-2 .center .measure .rule-top
+  5. Spacing     .mt-* .mb-*
+  6. Components  .btn .prose, nav, footer, table
+
+  Compose classes in the markup instead of styling tags, e.g.
+    <h2 class="display fs-xl mb-5">
+    <div class="grid-2 rule-top">
+*/
+
+
+/* 1. Tokens ------------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  /* colour */
+  --paper: #e7e5e4;
+  --ink: #1a1d20;
+  --ink-warm: #2a2a1c;
+  --soft: #9ca1a8;
+  --gold: #f6ec73;
+  --gold-bright: #fff7a6;
+  --gold-deep: #b89a28;
+  --line: rgb(255 255 255 / .11);
+
+  /* type */
+  --font-display: "Poppins", sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --fs-hero: clamp(3rem, 8.2vw, 10rem);
+  --fs-xl: clamp(3.25rem, 10vw, 11rem);
+  --fs-title: clamp(3rem, 9vw, 7.5rem);
+  --fs-quote: clamp(2.75rem, 7.5vw, 8rem);
+  --fs-heading: clamp(1.75rem, 3.6vw, 2.75rem);
+  --fs-subheading: 1.25rem;
+  --fs-small: .6875rem;
+
+  /* space: use through .mt-* and .mb-* */
+  --space-1: .5rem;
+  --space-2: .75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-section: clamp(6rem, 13vw, 12rem);
+
+  /* shape */
+  --radius: 6px;
+  --radius-sm: 4px;
+  --measure: 40rem;
+  --measure-wide: 46rem;
+}
+
+
+/* 2. Base --------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* The background: ink fading diagonally to a warm olive, fixed while you scroll. */
+body {
+  background: linear-gradient(165deg, var(--ink) 32%, var(--ink-warm) 100%) fixed;
+  color: var(--paper);
+  font: 400 .75rem/1.8 var(--font-mono);
+  overflow-x: hidden;
+}
+
+/* Headings are styled with classes, never by tag. */
+h1,
+h2,
+h3,
+h4 {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: .2em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+
+/* 3. Type --------------------------------------------------------------- */
+
+/* Poppins faces. Pair one with a size: .display.fs-hero, .heading.fs-heading */
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: .92;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.fs-hero { font-size: var(--fs-hero); }
+.fs-xl { font-size: var(--fs-xl); }
+.fs-title { font-size: var(--fs-title); }
+.fs-quote { font-size: var(--fs-quote); }
+.fs-heading { font-size: var(--fs-heading); }
+.fs-subheading { font-size: var(--fs-subheading); }
+
+.label {
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: var(--fs-small);
+}
+
+.soft { color: var(--soft); }
+.gold { color: var(--gold); }
+.balance { text-wrap: balance; }
+
+
+/* 4. Layout ------------------------------------------------------------- */
+
+/* Side gutters of the page. */
+.pad {
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
+
+/* A centred column with room above and below, for long reading pages. */
+.page {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding-block: clamp(3rem, 8vw, 7rem) clamp(4rem, 9vw, 8rem);
+}
+
+/* A full-width band, divided from the one above by a rule. */
+.section {
+  padding-block: var(--space-section);
+  border-top: 1px solid var(--line);
+}
+
+.rule-top {
+  border-top: 1px solid var(--line);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.center { text-align: center; }
+.block { display: block; }
+.measure { max-width: var(--measure); }
+.measure-wide { max-width: var(--measure-wide); }
+
+@media (max-width: 48rem) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}
+
+
+/* 5. Spacing ------------------------------------------------------------ */
+
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-5 { margin-top: var(--space-5); }
+.mt-6 { margin-top: var(--space-6); }
+
+.mb-1 { margin-bottom: var(--space-1); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-3 { margin-bottom: var(--space-3); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-5 { margin-bottom: var(--space-5); }
+.mb-6 { margin-bottom: var(--space-6); }
+
+
+/* 6. Components --------------------------------------------------------- */
+
+/* The primary call to action. */
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-weight: 500;
+  padding: 1.15rem 3rem;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+
+/* Page chrome from the landing layout. */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1.25rem;
+}
+
+nav img {
+  height: 2rem;
+  display: block;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+footer .links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+/*
+  Long-form text. Plain p, ul, h3, h4 and table inside it need no classes,
+  and :where() keeps these rules weak, so a .mt-* on one of them still wins.
+*/
+.prose {
+  font-size: .8125rem;
+  line-height: 1.9;
+}
+
+:where(.prose) p + p,
+:where(.prose) p + ul,
+:where(.prose) ul + p {
+  margin-top: var(--space-3);
+}
+
+:where(.prose) ul {
+  padding-left: 1.25rem;
+  margin-top: var(--space-3);
+}
+
+:where(.prose) li + li {
+  margin-top: var(--space-1);
+}
+
+:where(.prose) li::marker {
+  color: var(--gold);
+}
+
+:where(.prose) h3 {
+  margin: clamp(3.5rem, 7vw, 5.5rem) 0 var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+:where(.prose) h4 {
+  margin: 2.25rem 0 var(--space-2);
+}
+
+/* Wrap a table in .table so it scrolls sideways on phones. */
+.table {
+  overflow-x: auto;
+  margin-top: var(--space-4);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 34rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: .75rem 1rem .75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+th {
+  color: var(--soft);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: var(--fs-small);
+}
+
+td:first-child {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
