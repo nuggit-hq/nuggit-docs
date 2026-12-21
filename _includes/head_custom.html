@@ -1,6 +1,6 @@
 {%- comment -%}
   Shared by every page. The docs get it from just-the-docs (the end of its head.html);
-  _layouts/landing.html includes it too, so icons, fonts, noindex and analytics live here only.
+  _layouts/landing.html includes it too, so icons, fonts and noindex live here only.
 {%- endcomment -%}
 <link rel="icon" type="image/png" href="{{ "/assets/images/favicon-96x96.png" | relative_url }}" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="{{ "/assets/images/favicon.svg" | relative_url }}">
@@ -10,4 +10,3 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 {% include noindex.html %}
-{% include analytics.html %}

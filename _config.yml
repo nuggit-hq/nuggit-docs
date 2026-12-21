@@ -30,7 +30,6 @@ color_scheme: nuggit
 
 # Fallback description for the social tags (jekyll-seo-tag), for pages without their own.
 description: Nuggit is your browser landing page, built your way.
-google_analytics: GTM-K82D9XFK
 permalink: pretty
 theme: just-the-docs
 plugins:
