@@ -27,6 +27,7 @@ github_username:  jekyll
 
 # Build settings
 color_scheme: nuggit
+google_analytics: GTM-K82D9XFK
 permalink: pretty
 theme: just-the-docs
 plugins:
