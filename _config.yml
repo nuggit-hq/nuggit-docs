@@ -27,6 +27,9 @@ github_username:  jekyll
 
 # Build settings
 color_scheme: nuggit
+
+# Fallback description for the social tags (jekyll-seo-tag), for pages without their own.
+description: Nuggit is your browser landing page, built your way.
 google_analytics: GTM-K82D9XFK
 permalink: pretty
 theme: just-the-docs
@@ -59,6 +62,15 @@ defaults:
       path: "docs"
     values:
       layout: default
+  # The social preview image for every page (jekyll-seo-tag reads it from front matter).
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/images/og-image.png
+        width: 1200
+        height: 630
+        alt: "Nuggit. Your new tab, your rules."
 
 # Footer links
 back_to_top: true
