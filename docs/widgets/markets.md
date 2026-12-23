@@ -8,18 +8,6 @@ nav_order: 7
 
 The Markets widget shows the prices of stocks, currencies and other markets, how much each changed since the day before, and a small chart of the last weeks. The data comes from [Yahoo Finance](https://finance.yahoo.com/).
 
-```json
-{
-  "markets": [
-    { "symbol": "SPY", "name": "S&P 500" },
-    { "symbol": "BTC-USD", "name": "Bitcoin" },
-    { "symbol": "AAPL" }
-  ],
-  "sort_by": "change",
-  "base_currency": "EUR"
-}
-```
-
 ## Markets
 
 `markets` is the list of markets to show, and you need at least one. A market that Yahoo Finance has no price for is left out.

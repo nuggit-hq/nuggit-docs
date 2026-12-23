@@ -8,15 +8,6 @@ nav_order: 13
 
 The YouTube widget shows the latest videos of channels and playlists, with the newest first.
 
-```json
-{
-  "channels": ["UCXuqSBlHAE6Xw-yeJA0Tunw", "UCBJycsmduvYEL83R_U4JriQ"],
-  "playlists": ["PL8mG-RkN2uTw7PhlnAr4pZZz2QubIbujH"],
-  "limit": 20,
-  "style": "grid-cards"
-}
-```
-
 You need at least one channel or one playlist.
 
 ## Channels

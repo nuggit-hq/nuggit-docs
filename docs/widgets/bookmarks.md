@@ -8,27 +8,6 @@ nav_order: 1
 
 The Bookmarks widget shows the links you use often, in groups. Each group has a title and its links.
 
-```json
-{
-  "groups": [
-    {
-      "title": "General",
-      "links": [
-        { "title": "Gmail", "url": "https://mail.google.com/mail/u/0/" },
-        { "title": "Amazon", "url": "https://www.amazon.com/" }
-      ]
-    },
-    {
-      "title": "Code",
-      "color": "#d8576b",
-      "links": [
-        { "title": "GitHub", "url": "https://github.com/", "icon": "fab:github" }
-      ]
-    }
-  ]
-}
-```
-
 ## Groups
 
 `groups` is the list of groups, and you need at least one. Every group needs at least one link.

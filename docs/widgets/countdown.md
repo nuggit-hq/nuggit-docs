@@ -8,14 +8,6 @@ nav_order: 4
 
 The Countdown widget shows the days left until a date, with a bar that shows how much of the time to it has passed.
 
-```json
-{
-  "date": "2026-12-31",
-  "start_date": "2026-01-01",
-  "confetti": true
-}
-```
-
 ## Date
 
 `date` is the day you count down to, written as `YYYY-MM-DD`. It is the only setting you must give. It can be in the past, and the widget then counts the days since that day.
