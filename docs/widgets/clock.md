@@ -8,16 +8,6 @@ nav_order: 3
 
 The Clock widget shows the current time and date. It can also show the time in other timezones, and how far each of them is from your own.
 
-```json
-{
-  "hour_format": "24h",
-  "timezones": [
-    { "timezone": "Europe/Paris", "label": "Paris" },
-    { "timezone": "America/New_York", "label": "New York" }
-  ]
-}
-```
-
 ## Hour format
 
 `hour_format` is either `12h` or `24h`. It is `12h` unless you change it.

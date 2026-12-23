@@ -8,17 +8,6 @@ nav_order: 8
 
 The Monitor widget shows a list of sites and whether they are reachable. It requests the address of each site, and if the site answers without an error, it is OK. The time it took to answer is shown in milliseconds.
 
-```json
-{
-  "sites": [
-    { "title": "Blog", "url": "https://blog.example.com" },
-    { "title": "API", "url": "https://api.example.com/health" }
-  ],
-  "style": "compact",
-  "show_failing_only": false
-}
-```
-
 ## Sites
 
 `sites` is the list of sites to monitor, and you need at least one. They are shown in the order you gave them. Every site needs a `title`, which is the name shown for it, and a `url`. The URL is the address that is requested to check the site, and where the title links to.

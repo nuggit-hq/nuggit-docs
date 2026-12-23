@@ -8,14 +8,6 @@ nav_order: 11
 
 The Twitch channels widget shows a list of channels and which of them are live. For a live channel it shows what it is streaming, in which category, and how many people are watching.
 
-```json
-{
-  "channels": ["giantwaffle", "xqc", "summit1g"],
-  "sort_by": "viewers",
-  "collapse_after": 5
-}
-```
-
 ## Channels
 
 `channels` is the list of channels to show, and you need at least one. Use the login of each channel, which is the last part of its address: `giantwaffle` for `https://www.twitch.tv/giantwaffle`. A channel that is repeated is shown once.

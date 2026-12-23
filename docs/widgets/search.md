@@ -8,18 +8,6 @@ nav_order: 10
 
 The Search widget is a search bar that searches the engine you choose. You can add shortcuts, called bangs, to search other sites straight from the bar.
 
-```json
-{
-  "search_engine": "duckduckgo",
-  "placeholder": "Search the web…",
-  "new_tab": true,
-  "autofocus": true,
-  "bangs": [
-    { "title": "YouTube", "shortcut": "!yt", "url": "https://www.youtube.com/results?search_query={QUERY}" }
-  ]
-}
-```
-
 ## Search engine
 
 `search_engine` is `google` by default. You can also use `duckduckgo`, `bing`, `perplexity`, `kagi` or `startpage`.
@@ -38,8 +26,4 @@ A bang sends your search to another site instead of the engine. To use one, type
 
 The `shortcut` is what you type, like `!yt`. It can't have spaces, and every bang needs its own shortcut.
 
-The `url` must start with `http://` or `https://`, and have `{QUERY}` where the search goes:
-
-```json
-{ "url": "https://en.wikipedia.org/w/index.php?search={QUERY}" }
-```
+The `url` must start with `http://` or `https://`, and have `{QUERY}` where the search goes, like `https://en.wikipedia.org/w/index.php?search={QUERY}`.

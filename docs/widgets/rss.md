@@ -8,17 +8,6 @@ nav_order: 9
 
 The RSS widget shows the latest posts of several RSS or Atom feeds, together, with the newest first.
 
-```json
-{
-  "feeds": [
-    { "url": "https://feeds.bloomberg.com/markets/news.rss", "title": "Bloomberg" },
-    { "url": "https://samwho.dev/rss.xml" }
-  ],
-  "limit": 20,
-  "collapse_after": 5
-}
-```
-
 ## Feeds
 
 `feeds` is the list of feeds to get posts from, and you need at least one. Every feed needs a `url` that starts with `http://` or `https://`.
