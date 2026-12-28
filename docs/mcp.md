@@ -15,7 +15,7 @@ It can also build a widget Nuggit doesn't have. Ask it "build me a widget for th
 The server is at:
 
 ```
-http://staging.nuggit.io/mcp
+https://staging.nuggit.io/mcp
 ```
 
 Nuggit uses [OAuth](https://oauth.net/2/), so you sign in and approve the assistant on a Nuggit page. There is no token to copy.
@@ -26,7 +26,7 @@ This works in Claude on the web and in the Claude desktop app.
 
 1. Open **Settings**, then **Connectors**.
 2. Choose **Add custom connector**.
-3. Enter `Nuggit` as the name and `http://staging.nuggit.io/mcp` as the URL, then add it.
+3. Enter `Nuggit` as the name and `https://staging.nuggit.io/mcp` as the URL, then add it.
 4. Choose **Connect** and sign in to Nuggit when it asks.
 
 Then turn the connector on in a chat, from the tools menu of the message box.
@@ -36,7 +36,7 @@ Then turn the connector on in a chat, from the tools menu of the message box.
 Run this in your terminal:
 
 ```
-claude mcp add --transport http nuggit http://staging.nuggit.io/mcp
+claude mcp add --transport http nuggit https://staging.nuggit.io/mcp
 ```
 
 Then run `/mcp` inside Claude Code, choose `nuggit`, and sign in to Nuggit when it asks.
@@ -46,7 +46,7 @@ Then run `/mcp` inside Claude Code, choose `nuggit`, and sign in to Nuggit when 
 Run this in your terminal:
 
 ```
-codex mcp add nuggit --url http://staging.nuggit.io/mcp
+codex mcp add nuggit --url https://staging.nuggit.io/mcp
 ```
 
 Then sign in to Nuggit when it asks:
@@ -65,7 +65,7 @@ If your assistant isn't listed here, or it can't connect to a remote server by i
   "args": [
     "-y",
     "mcp-remote",
-    "http://staging.nuggit.io/mcp"
+    "https://staging.nuggit.io/mcp"
   ]
 }
 ```
