@@ -241,7 +241,7 @@ footer .links {
   and :where() keeps these rules weak, so a .mt-* on one of them still wins.
 */
 .prose {
-  font-size: .8125rem;
+  font-size: var(--fs-body);
   line-height: 1.9;
 }
 
