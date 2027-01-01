@@ -36,6 +36,10 @@ A pinned widget is shown above the columns of the page, not inside them. Use it 
 
 Every widget has a title, which is shown above it. If you leave it blank, the widget uses its own title, for example "Weather". The [HTML]({{ '/docs/widgets/html/' | relative_url }}) widget has no title unless you set one.
 
+## Custom CSS
+
+Themes set the colors of your dashboard. To change more than that, write your own [custom CSS]({{ '/docs/custom-css/' | relative_url }}).
+
 ## Fetched data
 
 Some widgets show data that comes from outside of Nuggit, like the forecast of a city or the latest videos of a channel. Nuggit fetches this data for you and keeps it for a while, so your dashboard loads fast and the services are not asked again and again. For most widgets it is kept for 1 hour. The exceptions are:

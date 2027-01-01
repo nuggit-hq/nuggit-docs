@@ -10,7 +10,7 @@ permalink: /
 
   <header class="hero pad center">
     <h1 class="display fs-hero"><span>Your new tab,</span> <span>your rules.</span></h1>
-    <p class="mt-4 mb-3">Nuggit is your browser landing page, built your way.</p>
+    <p class="fs-body mt-4 mb-3">Nuggit is your browser landing page, built your way.</p>
     <a class="btn" data-store href="https://chromewebstore.google.com/detail/bobddhnjfagpjkhjnjjfjjjeileaojch">Get Nuggit</a>
     <span class="label soft block mt-2">
       <a href="https://chromewebstore.google.com/detail/bobddhnjfagpjkhjnjjfjjjeileaojch">Chrome</a> ·
@@ -166,7 +166,7 @@ permalink: /
 
   <section class="section pad">
     <h2 class="display fs-xl mb-5">Only what<br>you chose.</h2>
-    <div class="grid-2 measure-wide">
+    <div class="fs-body grid-2 measure-wide">
       <p>Your feeds, links, markets and clocks, on one quiet page.</p>
       <p class="soft">No algorithm. No ads. Nobody else decides.</p>
     </div>
@@ -204,46 +204,61 @@ permalink: /
     </p>
   </section>
 
-  <section class="section pad">
-    <p class="label"><span class="gold">Missing one?</span> Just ask.</p>
-    <p class="display fs-quote mt-4 mb-5 balance">“Build me a widget for the latest releases of my repos.”</p>
-    <p class="soft">
-      Connect Claude or Codex over <a href="{{ '/docs/mcp/' | relative_url }}">MCP</a>.
-      It finds the data source, writes a template and puts the widget on your page.
-    </p>
+  <section class="section pad" id="ask">
+    <div class="ask">
+      <div>
+        <p class="label"><span class="gold">Missing one?</span> Just ask your agent.</p>
+        <p class="display mt-4 mb-5">
+          <span class="block" data-type>Build a fun fact widget.</span>
+          <span class="block gold" data-type>Make it retro.</span>
+        </p>
+        <p class="soft measure">
+          Connect Claude or Codex over <a href="{{ '/docs/mcp/' | relative_url }}">MCP</a>.
+          It finds the data source, writes a template and puts the widget on your page.
+        </p>
+      </div>
+      <div class="demo">
+        <div class="spot">
+          <div class="w fact retro">
+            <h3>Fun fact</h3>
+            <div><p>Octopuses have three hearts.</p></div>
+          </div>
+        </div>
+        <button type="button" class="replay label mt-4" hidden>↻ Replay</button>
+      </div>
+    </div>
   </section>
 
   <section class="section pad">
     <h2 class="display fs-xl mb-6">Questions.</h2>
     <div class="q grid-2 rule-top">
       <h3 class="heading fs-heading">Why use Nuggit?</h3>
-      <p class="measure">
+      <p class="measure fs-body">
         You open a new tab dozens of times a day. Nuggit makes each one your own page, with the
         feeds, links, markets and clocks you picked.
       </p>
     </div>
     <div class="q grid-2 rule-top">
       <h3 class="heading fs-heading">How can I use Nuggit?</h3>
-      <p class="measure">
+      <p class="measure fs-body">
         Install the browser extension. It replaces your new tab page, and it's available for
         <a href="https://chromewebstore.google.com/detail/bobddhnjfagpjkhjnjjfjjjeileaojch">Chrome</a> and <a href="https://addons.mozilla.org/firefox/addon/nuggit/">Firefox</a>.
       </p>
     </div>
     <div class="q grid-2 rule-top">
       <h3 class="heading fs-heading">How much is Nuggit?</h3>
-      <p class="measure">Nothing, for now. Nuggit is free until the beta ends.</p>
+      <p class="measure fs-body">Nothing, for now. Nuggit is free until the beta ends.</p>
     </div>
     <div class="q grid-2 rule-top">
       <h3 class="heading fs-heading">How much can I change?</h3>
-      <p class="measure">
-        A lot. Choose from 13 widgets, lay a page out in 1 to 3 columns, pick one of 12 themes,
-        and add pages, like one for work and one for home. Drag widgets around whenever you like.
-        <a href="{{ '/docs/' | relative_url }}">See the dashboard docs</a>.
+      <p class="measure fs-body">
+        A lot. Arrange widgets across as many pages as you like, pick a theme, and restyle anything with
+        <a href="{{ '/docs/custom-css/' | relative_url }}">custom CSS</a>.
       </p>
     </div>
     <div class="q grid-2 rule-top">
       <h3 class="heading fs-heading">Where can I learn more?</h3>
-      <p class="measure">The <a href="{{ '/docs/' | relative_url }}">docs</a> explain every widget and setting.</p>
+      <p class="measure fs-body">The <a href="{{ '/docs/' | relative_url }}">docs</a> explain every widget and setting.</p>
     </div>
   </section>
 
@@ -260,67 +275,8 @@ permalink: /
 
 </main>
 
-<script>
-if (navigator.userAgent.includes('Firefox/')) document.querySelectorAll('[data-store]').forEach(a => a.href = 'https://addons.mozilla.org/firefox/addon/nuggit/');
-
-// Real times for the cities named in the clock widget, and a live count to Dec 24.
-const zones = document.querySelectorAll('[data-tz]');
-const tick = () => {
-  zones.forEach(el => {
-    const t = Object.fromEntries(new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: el.dataset.tz }).formatToParts(new Date()).map(p => [p.type, p.value]));
-    el.textContent = `${t.hour}:${t.minute}`;
-    el.nextElementSibling.textContent = t.dayPeriod;
-  });
-  const today = new Date(new Date().setHours(0, 0, 0, 0)), end = new Date(today.getFullYear(), 11, 24);
-  if (end < today) end.setFullYear(end.getFullYear() + 1);
-  document.getElementById('days').textContent = Math.round((end - today) / 864e5);
-};
-tick();
-setInterval(tick, 5000);
-
-// Drag a card with a pointer, or focus it and use the arrow keys.
-// shortcut: HTML5 drag and drop, so touch screens only get it where the browser supports it (the arrow keys always work).
-const cols = [...document.querySelectorAll('.col')];
-let dragged;
-document.querySelectorAll('.w[draggable]').forEach(card => {
-  card.setAttribute('aria-label', `${card.querySelector('h3').textContent} widget, move with arrow keys`);
-  card.ondragstart = e => { dragged = card; e.dataTransfer.setData('text/plain', ''); card.classList.add('dragging'); };
-  card.ondragend = () => { dragged = null; card.classList.remove('dragging'); };
-  card.onkeydown = e => {
-    const side = { ArrowLeft: -1, ArrowRight: 1 }[e.key], to = side && cols[cols.indexOf(card.parentElement) + side];
-    if (side) to?.insertBefore(card, to.querySelector('.add'));
-    else if (e.key === 'ArrowUp' && card.previousElementSibling?.draggable) card.previousElementSibling.before(card);
-    else if (e.key === 'ArrowDown' && card.nextElementSibling?.draggable) card.nextElementSibling.after(card);
-    else return;
-    e.preventDefault();
-    card.focus();
-  };
-});
-cols.forEach(col => {
-  col.ondragover = e => {
-    if (!dragged) return;
-    e.preventDefault();
-    const next = [...col.querySelectorAll('.w[draggable]')].find(w => w !== dragged && e.clientY < w.getBoundingClientRect().top + w.offsetHeight / 2);
-    col.insertBefore(dragged, next || col.querySelector('.add'));
-  };
-  col.ondrop = e => e.preventDefault();
-});
-
-const what = document.getElementById('what');
-const names = document.querySelectorAll('.names a');
-// Touch has no hover: the first tap picks a name and shows what it does, the second tap (or "Docs") goes to its page.
-const touch = () => matchMedia('(hover: none)').matches;
-const show = (a, withLink) => {
-  what.textContent = a.dataset.d;
-  if (withLink) what.append(' ', Object.assign(document.createElement('a'), { href: a.href, textContent: 'Docs →' }));
-};
-names.forEach(a => {
-  a.onmouseenter = a.onfocus = () => show(a);
-  a.onclick = e => {
-    if (!touch() || a.classList.contains('on')) return;
-    e.preventDefault();
-    names.forEach(n => n.classList.toggle('on', n === a));
-    show(a, true);
-  };
-});
-</script>
+<script type="module" src="{{ '/assets/js/store-links.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/demo-clock.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/demo-drag.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/widget-names.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/ask-demo.js' | relative_url }}"></script>
