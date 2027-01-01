@@ -77,7 +77,7 @@ mcp-remote opens a browser window for you to sign in to Nuggit the first time it
 When you approve an assistant, it gets one of two scopes:
 
 - `read`: it can look at your pages and widgets, but it can't change anything.
-- `write`: it can also create, change and delete pages and widgets.
+- `write`: it can also create, change and delete pages, widgets and themes, and change your custom CSS.
 
 An assistant with only the `read` scope is not given the tools that change things.
 
@@ -108,8 +108,25 @@ These are the tools the assistant can use. They work on your own dashboard only.
 | `update_dashboard_widget` | Changes a widget, or moves it to another column or position. | `write` |
 | `delete_dashboard_widget` | Deletes a widget and the widgets nested in it. | `write` |
 
+### Themes
+
+| Tool | What it does | Scope |
+| --- | --- | --- |
+| `list_dashboard_themes` | Lists the shared themes and your own, and which one is selected. | `read` |
+| `select_dashboard_theme` | Applies a theme to your dashboard. | `write` |
+| `create_dashboard_theme` | Adds a theme of your own. Select it to apply it. | `write` |
+| `update_dashboard_theme` | Changes one of your own themes. | `write` |
+| `delete_dashboard_theme` | Deletes one of your own themes. | `write` |
+
+### Custom CSS
+
+| Tool | What it does | Scope |
+| --- | --- | --- |
+| `get_dashboard_custom_styles` | Gets your [custom CSS]({{ '/docs/custom-css/' | relative_url }}). | `read` |
+| `update_dashboard_custom_styles` | Replaces all of your custom CSS. | `write` |
+
 ## Good to know
 
-- Deleting a page or a widget can't be undone. Most assistants ask you before they run a tool like this.
+- Deleting a page, a widget or a theme can't be undone. Most assistants ask you before they run a tool like this.
 - When an assistant updates the settings of a widget, they are merged into the ones it has. A list replaces the whole list.
 - Before it creates a widget, the assistant looks at the schema of its type, so it knows which settings are valid. If it sends something that isn't valid, it gets the error back and can fix it.
