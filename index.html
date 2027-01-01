@@ -204,13 +204,29 @@ permalink: /
     </p>
   </section>
 
-  <section class="section pad">
-    <p class="label"><span class="gold">Missing one?</span> Just ask.</p>
-    <p class="display fs-quote mt-4 mb-5 balance">“Build me a widget for the latest releases of my repos.”</p>
-    <p class="soft">
-      Connect Claude or Codex over <a href="{{ '/docs/mcp/' | relative_url }}">MCP</a>.
-      It finds the data source, writes a template and puts the widget on your page.
-    </p>
+  <section class="section pad" id="ask">
+    <div class="ask">
+      <div>
+        <p class="label"><span class="gold">Missing one?</span> Just ask your agent.</p>
+        <p class="display mt-4 mb-5">
+          <span class="block" data-type>Build a fun fact widget.</span>
+          <span class="block gold" data-type>Make it retro.</span>
+        </p>
+        <p class="soft measure">
+          Connect Claude or Codex over <a href="{{ '/docs/mcp/' | relative_url }}">MCP</a>.
+          It finds the data source, writes a template and puts the widget on your page.
+        </p>
+      </div>
+      <div class="demo">
+        <div class="spot">
+          <div class="w fact retro">
+            <h3>Fun fact</h3>
+            <div><p>Octopuses have three hearts.</p></div>
+          </div>
+        </div>
+        <button type="button" class="replay label mt-4" hidden>↻ Replay</button>
+      </div>
+    </div>
   </section>
 
   <section class="section pad">
@@ -305,6 +321,46 @@ cols.forEach(col => {
   };
   col.ondrop = e => e.preventDefault();
 });
+
+// The ask demo: type a request, show the widget, type the follow-up, restyle it.
+// The markup is the finished state, which is what reduced motion (and no JS) gets.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const fact = document.querySelector('#ask .fact'), replay = document.querySelector('#ask .replay');
+  // Untyped text stays in place, invisible, so nothing on the page moves while it types.
+  const lines = [...document.querySelectorAll('#ask [data-type]')].map(el => {
+    const text = el.textContent, rest = Object.assign(document.createElement('span'), { className: 'rest' });
+    el.replaceChildren('', rest);
+    return { el, length: text.length, set: n => { el.firstChild.textContent = text.slice(0, n); rest.textContent = text.slice(n); } };
+  });
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  const type = async ({ el, length, set }) => {
+    el.classList.add('typing');
+    for (let n = 1; n <= length; n++) { await wait(40); set(n); }
+    await wait(400);
+    el.classList.remove('typing');
+  };
+  let playing;
+  const reset = () => { lines.forEach(l => l.set(0)); fact.classList.remove('retro'); fact.classList.add('unbuilt'); };
+  const play = async () => {
+    if (playing) return;
+    playing = true;
+    reset();
+    await type(lines[0]);
+    fact.classList.remove('unbuilt');
+    await wait(900);
+    await type(lines[1]);
+    fact.classList.add('retro');
+    playing = false;
+    replay.hidden = false;
+  };
+  reset();
+  replay.onclick = play;
+  new IntersectionObserver(([entry], seen) => {
+    if (!entry.isIntersecting) return;
+    seen.disconnect();
+    play();
+  }, { threshold: 1 }).observe(fact);
+}
 
 const what = document.getElementById('what');
 const names = document.querySelectorAll('.names a');

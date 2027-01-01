@@ -180,13 +180,17 @@
 /* 3. Dashboard demo ----------------------------------------------------- */
 
 /* The default "Graphite Blue" dashboard theme from nuggit-core/db/seeds/dashboard_themes.rb: background, primary, positive, negative. */
-.canvas {
+.canvas,
+.demo {
   --t-bg: #191c1f;
   --t-primary: #1a71ff;
   --t-pos: #8fd1b3;
   --t-neg: #d36f77;
   --t-soft: color-mix(in srgb, #fff 55%, var(--t-bg));
   --t-line: rgb(255 255 255 / .14);
+}
+
+.canvas {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
   gap: .75rem;
@@ -356,6 +360,159 @@ output {
 @media (max-width: 37.5rem) {
   output {
     min-height: 3.6em;
+  }
+}
+
+/* The ask demo: the request on the left, a widget that turns retro on the right. */
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  max-width: 82rem;
+  margin: 0 auto;
+}
+
+.ask .display {
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+}
+
+.ask [data-type] {
+  text-wrap: balance;
+}
+
+/* The empty slot the widget drops into, so the space never reads as a hole. */
+.spot {
+  position: relative;
+}
+
+.spot::before {
+  content: "+ Add widget" / "";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--t-line);
+  border-radius: var(--radius);
+  color: var(--t-soft);
+}
+
+.fact {
+  position: relative;
+  border-width: 2px;
+  background: var(--t-bg);
+  transition: opacity .4s, transform .4s, background-color .3s, border-color .3s, box-shadow .3s;
+}
+
+.fact.unbuilt {
+  opacity: 0;
+  transform: translateY(-1rem);
+}
+
+/* Same border and margin in both looks, so the switch moves nothing. */
+.fact > div {
+  margin: .25rem;
+  border: 2px solid transparent;
+}
+
+.fact p {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  min-height: clamp(6rem, 14vw, 9rem);
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  line-height: 1.5;
+}
+
+/* Windows 95: grey bevelled window, navy title bar, sunken white field. */
+.fact.retro {
+  background: #c0c0c0;
+  border-color: #fff #000 #000 #fff;
+  border-radius: 0;
+  box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+  font-family: Tahoma, "MS Sans Serif", Verdana, sans-serif;
+}
+
+.fact.retro h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: .2rem .2rem 0;
+  padding: .2rem .25rem .2rem .5rem;
+  background: #000080;
+  border: 0;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The close button. Decoration only, hence the empty alt text. */
+.fact.retro h3::after {
+  content: "✕" / "";
+  width: 1.1rem;
+  line-height: 1rem;
+  text-align: center;
+  background: #c0c0c0;
+  color: #000;
+  box-shadow: inset -1px -1px #000, inset 1px 1px #fff;
+}
+
+.fact.retro > div {
+  background: #fff;
+  border-color: #808080 #fff #fff #808080;
+  color: #000;
+}
+
+.typing .rest {
+  background: linear-gradient(var(--gold), var(--gold)) 0 50% / .06em .8em no-repeat;
+}
+
+.rest {
+  color: transparent;
+}
+
+/* Keeps its space while hidden, so showing it moves nothing. */
+.replay {
+  display: block;
+  margin-inline: auto;
+  background: none;
+  border: 0;
+  color: var(--soft);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.replay[hidden] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .replay[hidden] {
+    display: none;
+  }
+}
+
+@media (max-width: 60rem) {
+  .ask {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* Dissolve the text column so the MCP sentence can drop below the demo. */
+  .ask > :first-child {
+    display: contents;
+  }
+
+  .ask .soft {
+    order: 1;
+    margin-top: var(--space-5);
+  }
+
+  .demo {
+    width: 100%;
+    max-width: 30rem;
   }
 }
 
