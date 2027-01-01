@@ -38,6 +38,7 @@
   --fs-quote: clamp(2.75rem, 7.5vw, 8rem);
   --fs-heading: clamp(1.75rem, 3.6vw, 2.75rem);
   --fs-subheading: 1.25rem;
+  --fs-body: .9375rem;
   --fs-small: .6875rem;
 
   /* space: use through .mt-* and .mb-* */
@@ -115,6 +116,7 @@ a:focus-visible {
 .fs-quote { font-size: var(--fs-quote); }
 .fs-heading { font-size: var(--fs-heading); }
 .fs-subheading { font-size: var(--fs-subheading); }
+.fs-body { font-size: var(--fs-body); }
 
 .label {
   text-transform: uppercase;
