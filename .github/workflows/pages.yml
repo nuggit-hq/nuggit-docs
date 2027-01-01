@@ -22,7 +22,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: ruby
+          ruby-version: "4.0" # 4.1 can't compile eventmachine 1.2.7, which Jekyll depends on
           bundler-cache: true
 
       - id: pages
